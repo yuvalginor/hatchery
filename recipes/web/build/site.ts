@@ -67,6 +67,9 @@ export function headers(project: Project): string {
     '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
   ];
   if (!project.public) lines.push('  X-Robots-Tag: noindex, nofollow');
+  // Vite names every file under /assets/ by its content, so one never changes: the browser keeps it for a year and a cold
+  // start reads it from disk. index.html is not under /assets/, so a deploy still shows at once.
+  lines.push('/assets/*', '  Cache-Control: public, max-age=31536000, immutable');
   return `${lines.join('\n')}\n`;
 }
 

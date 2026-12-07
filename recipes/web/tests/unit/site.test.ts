@@ -46,4 +46,10 @@ describe('site metadata', () => {
   it('sends a strict content security policy', () => {
     expect(headers(base)).toMatch(/Content-Security-Policy: default-src 'self'.*object-src 'none'/);
   });
+
+  it('caches the content-named assets for a year, and nothing else', () => {
+    const h = headers(base);
+    expect(h).toContain('/assets/*\n  Cache-Control: public, max-age=31536000, immutable');
+    expect(h.split('/assets/*')[0]).not.toContain('Cache-Control');
+  });
 });
