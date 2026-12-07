@@ -2,6 +2,14 @@
 
 Hatchery conventions, versioned in `VERSION`. Each project records the version it follows, and the recipes it started from, under `hatchery` in its `project.json`. Project sessions show me the entries newer than theirs and ask before updating.
 
+## 3.5.1 (2026-12-07)
+
+Assets are cached. Touches `web`.
+
+- `build/site.ts` gives `/assets/*` `Cache-Control: public, max-age=31536000, immutable`. Vite names those files by their content, so a cold start of an installed app reads them from disk instead of asking again. HTML is not under `/assets/`, so a deploy still shows at once, and the service worker stays network first.
+
+To update a project: add the `/assets/*` line to `headers()` in `build/site.ts`.
+
 ## 3.5.0 (2026-11-16)
 
 An Android recipe. Touches `android` (new) and `web`.
